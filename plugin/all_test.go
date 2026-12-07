@@ -20,6 +20,7 @@ import (
 	"github.com/gx-org/xlapjrt/plugin"
 	"github.com/gx-org/gx/build/builder/testbuild"
 	"github.com/gx-org/gx/internal/testing/testrtm"
+	"github.com/gx-org/gx/tests/compliance/goapi"
 	"github.com/gx-org/gx/tests"
 )
 
@@ -35,4 +36,9 @@ func TestPJRT(t *testing.T) {
 			tests.All...,
 		),
 	)
+	dev, err := bck.Device(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	goapi.Run(t, dev)
 }
