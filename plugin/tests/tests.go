@@ -1,0 +1,40 @@
+// Copyright 2024 Google LLC
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package tests provides helpers to run GX tests on the XLA PJRT plugin.
+package tests
+
+import (
+	"testing"
+
+	"github.com/gx-org/xlapjrt/plugin"
+	"github.com/gx-org/gx/api"
+	"github.com/gx-org/gx/build/builder/testbuild"
+	"github.com/gx-org/gx/internal/testing/testrtm"
+	gxtests "github.com/gx-org/gx/tests"
+)
+
+// Run builds a CPU XLA PJRT runtime and runs all GX tests in folder.
+func Run(t *testing.T, folder *testbuild.SourceFolder) *api.Runtime {
+	t.Helper()
+	bck, err := plugin.NewWithBuilder("cpu", gxtests.NewBuilder())
+	if err != nil {
+		t.Fatal(err)
+	}
+	testbuild.RunFactory(t,
+		bck.Builder().Loader().Importers(),
+		testrtm.Factory(bck, folder),
+	)
+	return bck
+}

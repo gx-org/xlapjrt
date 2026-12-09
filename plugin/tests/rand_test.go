@@ -12,33 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package plugin_test
+package tests_test
 
 import (
 	"testing"
 
-	"github.com/gx-org/xlapjrt/plugin"
-	"github.com/gx-org/gx/build/builder/testbuild"
-	"github.com/gx-org/gx/internal/testing/testrtm"
-	"github.com/gx-org/gx/tests/compliance/goapi"
-	"github.com/gx-org/gx/tests"
+	rand "github.com/gx-org/gx/stdlib/rand/testdata"
+	"github.com/gx-org/xlapjrt/plugin/tests"
 )
 
-func TestPJRT(t *testing.T) {
-	bck, err := plugin.NewWithBuilder("cpu", tests.NewBuilder())
-	if err != nil {
-		t.Fatal(err)
-	}
-	testbuild.RunFactory(t,
-		bck.Builder().Loader().Importers(),
-		testrtm.Factory(
-			bck,
-			tests.All...,
-		),
-	)
-	dev, err := bck.Device(0)
-	if err != nil {
-		t.Fatal(err)
-	}
-	goapi.Run(t, dev)
+func TestRand(t *testing.T) {
+	tests.Run(t, rand.Sources)
 }
