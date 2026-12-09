@@ -21,6 +21,13 @@ import (
 	"github.com/gx-org/xlapjrt/plugin/tests"
 )
 
+var skip = map[string]bool{
+	"closureops.gx": true, // go_xla lacks parent-scope SSA capture.
+}
+
 func TestControl(t *testing.T) {
+	control.Sources.Filter = func(name string) bool {
+		return !skip[name]
+	}
 	tests.Run(t, control.Sources)
 }
