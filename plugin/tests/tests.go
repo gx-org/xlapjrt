@@ -25,10 +25,15 @@ import (
 	gxtests "github.com/gx-org/gx/tests"
 )
 
+// NewRuntime builds a CPU XLA PJRT runtime for GX tests.
+func NewRuntime() (*api.Runtime, error) {
+	return plugin.NewWithBuilder("cpu", gxtests.NewBuilder())
+}
+
 // Run builds a CPU XLA PJRT runtime and runs all GX tests in folder.
 func Run(t *testing.T, folder *testbuild.SourceFolder) *api.Runtime {
 	t.Helper()
-	bck, err := plugin.NewWithBuilder("cpu", gxtests.NewBuilder())
+	bck, err := NewRuntime()
 	if err != nil {
 		t.Fatal(err)
 	}
